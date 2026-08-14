@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leticia Sanchees — Alongamento em gel e fibra de vidro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,900;1,9..144,500&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#241b1d;
+    --ink-70:rgba(36,27,29,0.7);
+    --ink-45:rgba(36,27,29,0.45);
+    --paper:#fbf6f0;
+    --nude:#e8d9c8;
+    --blush:#c98f82;
+    --lilac:#a9a0c9;
+    --gold:#b08946;
+    --line:rgba(36,27,29,0.14);
+    --radius:2px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Manrope', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{
+    max-width:560px;
+    margin:0 auto;
+    padding:0 28px 60px;
+  }
+
+  /* ---------- top mark ---------- */
+  .mark{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:28px 0 0;
+  }
+  .mark .studio{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink-70);
+  }
+  .mark .studio b{ color:var(--ink); font-weight:500; }
+  .mark .loc{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.06em;
+    color:var(--ink-45);
+    text-align:right;
+    line-height:1.5;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:52px 0 8px;
+    display:grid;
+    grid-template-columns:1fr;
+    gap:8px;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--blush);
+    margin:0 0 14px;
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:900;
+    font-size:clamp(2.6rem, 10vw, 4rem);
+    line-height:0.98;
+    letter-spacing:-0.01em;
+    margin:0;
+  }
+  h1 em{
+    font-style:italic;
+    font-weight:500;
+    color:var(--blush);
+  }
+  .sub{
+    font-size:16px;
+    line-height:1.6;
+    color:var(--ink-70);
+    max-width:42ch;
+    margin:20px 0 0;
+  }
+
+  /* ---------- quick information ---------- */
+  .quick-info{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    margin:38px 0 8px;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .quick-info a,
+  .quick-info div{
+    min-height:104px;
+    padding:17px 16px;
+    color:var(--ink);
+    text-decoration:none;
+  }
+  .quick-info a:first-child,
+  .quick-info div:first-child{ border-right:1px solid var(--line); }
+  .quick-info .kicker{
+    display:block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:9px;
+    letter-spacing:.11em;
+    text-transform:uppercase;
+    color:var(--blush);
+    margin-bottom:12px;
+  }
+  .quick-info strong{
+    display:block;
+    font-family:'Fraunces', serif;
+    font-size:17px;
+    line-height:1.1;
+    font-weight:600;
+  }
+  .quick-info small{
+    display:block;
+    margin-top:5px;
+    color:var(--ink-70);
+    font-size:11px;
+    line-height:1.45;
+  }
+  .quick-info a{ transition:background .2s ease; }
+  .quick-info a:hover{ background:var(--nude); }
+
+  /* ---------- social proof ---------- */
+  .proof{
+    display:flex;
+    gap:28px;
+    justify-content:center;
+    margin:36px 0 0;
+    padding:18px 0;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    font-family:'IBM Plex Mono', monospace;
+  }
+  .proof div{ text-align:center; }
+  .proof .n{
+    font-family:'Fraunces', serif;
+    font-size:17px;
+    line-height:1.1;
+    color:var(--ink);
+    font-weight:600;
+  }
+  .proof .l{ font-size:10px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-45); margin-top:4px; }
+
+  /* ---------- primary cta ---------- */
+  .cta{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    width:100%;
+    margin:32px 0 0;
+    padding:19px 24px;
+    background:var(--ink);
+    color:var(--paper);
+    text-decoration:none;
+    border-radius:var(--radius);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    transition:background 0.25s ease, transform 0.15s ease;
+  }
+  .cta:hover{ background:var(--blush); }
+  .cta:active{ transform:scale(0.985); }
+  .cta svg{ width:16px; height:16px; flex-shrink:0; }
+  .cta-note{
+    text-align:center;
+    font-size:12px;
+    color:var(--ink-45);
+    margin:10px 0 0;
+  }
+  .catalogue-link{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    width:100%;
+    margin:20px auto 0;
+    padding:16px 18px;
+    border:1px solid var(--blush);
+    background:rgba(201,143,130,.12);
+    color:var(--ink);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    text-decoration:none;
+    transition:background .2s ease, transform .15s ease;
+  }
+  .catalogue-link::after{
+    content:'↓';
+    font-size:17px;
+    line-height:1;
+  }
+  .catalogue-link:hover{
+    background:var(--nude);
+    transform:translateY(-2px);
+  }
+
+  /* ---------- divider ---------- */
+  .divider{ margin:56px 0 28px; }
+  .divider svg{ width:100%; height:14px; display:block; }
+  .divider path{ stroke:var(--line); stroke-width:1.5; fill:none; }
+
+  .section-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink-45);
+    margin:0 0 18px;
+  }
+
+  /* ---------- services ---------- */
+  .services{ display:flex; flex-direction:column; }
+  .service{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    padding:18px 0;
+    border-top:1px solid var(--line);
+  }
+  .services .service:last-child{ border-bottom:1px solid var(--line); }
+  .service .icon{
+    width:36px; height:36px;
+    flex-shrink:0;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--nude);
+  }
+  .service .icon svg{ width:18px; height:18px; }
+  .service .text{ flex:1; }
+  .service .name{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:17px;
+    margin:0 0 2px;
+  }
+  .service .desc{
+    font-size:13px;
+    color:var(--ink-70);
+    margin:0;
+  }
+
+  /* ---------- price catalogue ---------- */
+  .catalogue-intro{
+    font-size:13px;
+    line-height:1.6;
+    color:var(--ink-70);
+    margin:-6px 0 18px;
+  }
+  .price-category{ margin:30px 0 0; }
+  .price-category:first-of-type{ margin-top:0; }
+  .price-category h3{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    font-weight:500;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--blush);
+    margin:0 0 8px;
+  }
+  .price-list{ border-top:1px solid var(--line); }
+  .price-item{
+    display:grid;
+    grid-template-columns:1fr auto;
+    gap:14px;
+    padding:17px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .price-item h3{
+    font-family:'Fraunces', serif;
+    font-size:17px;
+    font-weight:600;
+    margin:0 0 3px;
+  }
+  .maintenance{
+    display:block;
+    margin-top:7px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    letter-spacing:.03em;
+    color:var(--blush);
+  }
+  .price-item p{
+    color:var(--ink-70);
+    font-size:12px;
+    line-height:1.45;
+    margin:0;
+  }
+  .price{
+    align-self:start;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    font-weight:500;
+    white-space:nowrap;
+  }
+  .catalogue-note{
+    font-size:11px;
+    color:var(--ink-45);
+    line-height:1.55;
+    margin:14px 0 0;
+  }
+  .catalogue-cta{ margin-top:24px; }
+
+  /* ---------- link grid ---------- */
+  .links{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin-top:8px;
+  }
+  .linkcard{
+    grid-column:span 1;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    gap:22px;
+    padding:20px;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    text-decoration:none;
+    color:var(--ink);
+    transition:border-color 0.2s ease, transform 0.15s ease;
+  }
+  .linkcard:hover{ border-color:var(--ink); transform:translateY(-2px); }
+  .linkcard.wide{ grid-column:span 2; flex-direction:row; align-items:center; }
+  .linkcard .chip{
+    width:20px; height:20px; border-radius:50%;
+  }
+  .chip.chip-wa{ background:var(--blush); }
+  .chip.chip-ig{ background:var(--lilac); }
+  .chip.chip-loc{ background:var(--gold); }
+  .linkcard .label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.05em;
+  }
+  .linkcard .label b{
+    display:block;
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:16px;
+    letter-spacing:0;
+    margin-top:3px;
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    margin-top:56px;
+    padding-top:24px;
+    border-top:1px solid var(--line);
+  }
+  footer .addr{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    line-height:1.8;
+    color:var(--ink-70);
+  }
+  footer .note{
+    font-size:12px;
+    color:var(--ink-45);
+    margin-top:14px;
+  }
+
+  a{ -webkit-tap-highlight-color:transparent; }
+  a:focus-visible, .cta:focus-visible{
+    outline:2px solid var(--ink);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="mark">
+    <div class="studio"><b>Leticia Sanchees</b><br>Esmalteria</div>
+    <div class="loc">Ferraz de<br>Vasconcelos</div>
+  </div>
+
+  <div class="hero">
+    <p class="eyebrow">@leticiaasanchees</p>
+    <h1>Unhas em gel<br>e <em>fibra de vidro</em></h1>
+    <p class="sub">Alongamento, manutenção e nail art personalizada, feitos sob agendamento e com acabamento de vitrine.</p>
+  </div>
+
+  <div class="quick-info" aria-label="Informações rápidas">
+    <a href="https://www.google.com/maps/search/?api=1&query=Rua+Tenente+Miguel+Jose+Pinheiro+80+Ferraz+de+Vasconcelos" target="_blank" rel="noopener">
+      <span class="kicker">Ateliê</span>
+      <strong>Ferraz de<br>Vasconcelos</strong>
+      <small>Ver localização</small>
+    </a>
+    <a href="https://www.instagram.com/leticiaasanchees" target="_blank" rel="noopener">
+      <span class="kicker">Portfólio</span>
+      <strong>Trabalhos<br>recentes</strong>
+      <small>@leticiaasanchees</small>
+    </a>
+  </div>
+
+  <div class="proof">
+    <div><div class="n">Atendimento</div><div class="l">com hora marcada</div></div>
+    <div><div class="n">Cuidado</div><div class="l">em cada detalhe</div></div>
+  </div>
+
+  <a class="cta" href="https://wa.me/message/G6S5FIACLOLAJ1" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.3A8.9 8.9 0 0 0 3.7 17L3 21l4.1-.7A8.9 8.9 0 0 0 12 21a9 9 0 0 0 5.6-14.7ZM12 19.3a7.3 7.3 0 0 1-3.7-1l-.3-.2-2.4.4.4-2.4-.2-.3A7.4 7.4 0 1 1 19.4 12 7.3 7.3 0 0 1 12 19.3Zm4-5.5c-.2-.1-1.3-.6-1.5-.7s-.4-.1-.5.1-.6.7-.7.9-.3.2-.5.1a6 6 0 0 1-1.8-1.1 6.7 6.7 0 0 1-1.2-1.5c-.1-.2 0-.3.1-.4l.3-.4.2-.3v-.3c0-.1-.5-1.2-.7-1.7s-.4-.4-.5-.4h-.4a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2 4.7 4.7 0 0 0 1 2.5 10.7 10.7 0 0 0 4.1 3.6c.6.2 1 .4 1.4.5.6.2 1.1.1 1.5.1a2.5 2.5 0 0 0 1.6-1.1 1.9 1.9 0 0 0 .1-1.1c0-.1-.2-.2-.4-.3Z"/></svg>
+    Agendar via WhatsApp
+  </a>
+  <p class="cta-note">Somente horário marcado.</p>
+  <a class="catalogue-link" href="#catalogo">Consultar catálogo e valores</a>
+
+  <div class="divider" aria-hidden="true">
+    <svg viewBox="0 0 500 14" preserveAspectRatio="none"><path d="M0,7 Q125,0 250,7 T500,7"/></svg>
+  </div>
+
+  <p class="section-label">Serviços</p>
+  <div class="services">
+    <div class="service">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.4"><circle cx="12" cy="12" r="7"/><path d="M9 10c1-1.5 5-1.5 6 0"/></svg></div>
+      <div class="text"><p class="name">Alongamento em gel</p><p class="desc">Modelagem em cabine, com escolha de formato e comprimento.</p></div>
+    </div>
+    <div class="service">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.4"><path d="M4 4v16M9 4v16M14 4v16M19 4v16" stroke-linecap="round"/><path d="M4 9h15M4 15h15" stroke-linecap="round"/></svg></div>
+      <div class="text"><p class="name">Fibra de vidro</p><p class="desc">Estrutura mais resistente para unhas naturais, com trama fina.</p></div>
+    </div>
+    <div class="service">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.4"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2" stroke-linecap="round"/></svg></div>
+      <div class="text"><p class="name">Manutenção</p><p class="desc">Retoque de esmaltação em gel e reparo de estrutura.</p></div>
+    </div>
+    <div class="service">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.4"><path d="M12 20c4-3 7-6.5 7-10a7 7 0 0 0-14 0c0 3.5 3 7 7 10Z"/></svg></div>
+      <div class="text"><p class="name">Nail art personalizada</p><p class="desc">Traço fino, degradê, pedraria e acabamentos sob medida.</p></div>
+    </div>
+  </div>
+
+  <div class="divider" aria-hidden="true">
+    <svg viewBox="0 0 500 14" preserveAspectRatio="none"><path d="M0,7 Q125,0 250,7 T500,7"/></svg>
+  </div>
+
+  <section id="catalogo" aria-labelledby="catalogo-titulo">
+    <p class="section-label" id="catalogo-titulo">Catálogo de preços</p>
+    <p class="catalogue-intro">Valores para você escolher com tranquilidade antes de agendar. Personalizações são cobradas à parte conforme o acabamento escolhido.</p>
+
+    <div class="price-category">
+      <h3>Alongamentos</h3>
+      <div class="price-list">
+        <div class="price-item"><div><h3>Fibra de vidro</h3><p>Alongamento resistente com estrutura em fibra.</p><span class="maintenance">Manutenção · R$ 120,00</span></div><span class="price">R$ 200,00</span></div>
+        <div class="price-item"><div><h3>Gel na tips</h3><p>Alongamento com tips e acabamento em gel.</p><span class="maintenance">Manutenção · R$ 100,00</span></div><span class="price">R$ 150,00</span></div>
+      </div>
+    </div>
+
+    <div class="price-category">
+      <h3>Gel &amp; tratamentos</h3>
+      <div class="price-list">
+        <div class="price-item"><div><h3>Banho de gel</h3><p>Proteção e acabamento para unhas naturais.</p><span class="maintenance">Manutenção · R$ 100,00</span></div><span class="price">R$ 100,00</span></div>
+        <div class="price-item"><div><h3>Reconstrução de pontas</h3><p>Reforço da estrutura e correção das pontas.</p><span class="maintenance">Manutenção · R$ 100,00</span></div><span class="price">R$ 120,00</span></div>
+      </div>
+    </div>
+
+    <div class="price-category">
+      <h3>Acabamentos &amp; personalizações</h3>
+      <div class="price-list">
+        <div class="price-item"><div><h3>Encapsulada</h3><p>Detalhe encapsulado em um par de unhas.</p></div><span class="price">R$ 10,00</span></div>
+        <div class="price-item"><div><h3>Baby boomer</h3><p>Degradê delicado e atemporal.</p></div><span class="price">R$ 30,00</span></div>
+        <div class="price-item"><div><h3>Troca da cor do gel</h3><p>Atualização de cor durante a manutenção.</p></div><span class="price">R$ 30,00</span></div>
+        <div class="price-item"><div><h3>Troca de formato</h3><p>Alteração do formato durante a manutenção.</p></div><span class="price">R$ 30,00</span></div>
+      </div>
+    </div>
+
+    <div class="price-category">
+      <h3>Serviços adicionais</h3>
+      <div class="price-list">
+        <div class="price-item"><div><h3>Reparo de unha quebrada</h3><p>Valor cobrado por unidade reparada.</p></div><span class="price">R$ 10,00</span></div>
+        <div class="price-item"><div><h3>Remoção</h3><p>Remoção segura do procedimento anterior.</p></div><span class="price">R$ 40,00</span></div>
+      </div>
+    </div>
+
+    <p class="catalogue-note">Os valores podem variar conforme tamanho, estado atual das unhas e nível de personalização.</p>
+    <a class="cta catalogue-cta" href="https://wa.me/message/G6S5FIACLOLAJ1" target="_blank" rel="noopener">Agendar atendimento</a>
+  </section>
+
+  <div class="divider" aria-hidden="true">
+    <svg viewBox="0 0 500 14" preserveAspectRatio="none"><path d="M0,7 Q125,0 250,7 T500,7"/></svg>
+  </div>
+
+  <footer>
+    <div class="addr">Rua Tenente Miguel José Pinheiro, 80<br>Ferraz de Vasconcelos — SP</div>
+    <p class="note">Agendamentos exclusivamente via WhatsApp.</p>
+  </footer>
+
+</div>
+</body>
+</html>
